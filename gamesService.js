@@ -119,18 +119,25 @@ const RetroGamesService = {
             throw new Error("Clave API de RAWG no configurada.");
         }
 
+        // IDs de las consolas retro de Nintendo en RAWG
+        // (NES: 49, SNES: 79, N64: 83, GBA: 24, NDS: 9, 3DS: 8, GameCube: 105, Wii: 11, Wii U: 10)
+        const nintendoPlatforms = '49,79,83,24,9,8,105,11,10';
+
         const rawgId = this.mappings.rawg[system];
+
         if (!rawgId && system !== 'all') {
             return []; // Platform not supported by RAWG in our list
         }
 
         // Build URL
         let url = `https://api.rawg.io/api/games?key=${this.config.rawgKey}&page_size=24`;
-        if (rawgId) {
+
+        if (system === 'all') {
+            // Si eligen 'all', forzamos a que solo busque consolas Nintendo
+            url += `&platforms=${nintendoPlatforms}`;
+        } else if (rawgId) {
+            // Si eligen una consola específica (ej: Wii, GBA, etc.)
             url += `&platforms=${rawgId}`;
-        }
-        if (query.trim() !== '') {
-            url += `&search=${encodeURIComponent(query)}`;
         }
 
         try {
