@@ -1,0 +1,1311 @@
+/* 
+ * Retro Nintendo Vault - Stylesheet
+ * Custom theme variables, animations, and layouts
+ */
+
+/* ==========================================================================
+   CSS VARIABLES & GLOBAL STYLES
+   ========================================================================== */
+:root {
+    /* Fonts */
+    --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+
+    /* Theme transition */
+    --transition-speed: 0.3s;
+    --transition-curve: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Light Theme Variables */
+body {
+    --bg-main: #f0f0f3;
+    --bg-card: #ffffff;
+    --bg-header: rgba(240, 240, 243, 0.85);
+    --border-color: #d2d2d9;
+    --text-primary: #121214;
+    --text-secondary: #5a5a66;
+    
+    --nintendo-red: #e60012;
+    --nintendo-blue: #00b0e6;
+    --accent-glow: rgba(230, 0, 18, 0.15);
+    --blue-glow: rgba(0, 176, 230, 0.15);
+    --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 35px rgba(230, 0, 18, 0.15);
+    --modal-bg: rgba(255, 255, 255, 0.95);
+    --console-bezel: #1b1b1c;
+}
+
+/* Dark Theme Variables override */
+body.dark-theme {
+    --bg-main: #0c0c0d;
+    --bg-card: #18181c;
+    --bg-header: rgba(12, 12, 13, 0.85);
+    --border-color: #2b2b30;
+    --text-primary: #f5f5f7;
+    --text-secondary: #9090a2;
+    
+    --nintendo-red: #ff3c46;
+    --nintendo-blue: #00d2ff;
+    --accent-glow: rgba(255, 60, 70, 0.3);
+    --blue-glow: rgba(0, 210, 255, 0.3);
+    --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --shadow-hover: 0 15px 35px rgba(255, 60, 70, 0.25);
+    --modal-bg: rgba(20, 20, 22, 0.95);
+    --console-bezel: #0d0d0e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    transition: background-color var(--transition-speed) var(--transition-curve), 
+                color var(--transition-speed) var(--transition-curve);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--nintendo-red);
+}
+
+/* Base components */
+button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+    border: none;
+    outline: none;
+}
+
+/* ==========================================================================
+   LAYOUT STRUCTURE
+   ========================================================================== */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    gap: 25px;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: var(--bg-header);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-main);
+    z-index: 100;
+    position: sticky;
+    top: 20px;
+    transition: all var(--transition-speed) var(--transition-curve);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Switch Joycon Logo Icon */
+.logo-icon {
+    width: 32px;
+    height: 40px;
+    display: flex;
+    gap: 4px;
+    position: relative;
+}
+.joycon-left, .joycon-right {
+    flex: 1;
+    border-radius: 8px 0 0 8px;
+    background-color: var(--nintendo-red);
+    position: relative;
+    transition: background-color 0.3s;
+}
+.joycon-right {
+    border-radius: 0 8px 8px 0;
+    background-color: var(--nintendo-blue);
+}
+.joycon-left::before, .joycon-right::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #fff;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.joycon-left::before { top: 8px; }
+.joycon-right::before { bottom: 8px; }
+
+.brand-text h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+.brand-text h1 span {
+    color: var(--nintendo-red);
+}
+.brand-text p {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Search Box */
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    padding: 0 15px;
+    width: 320px;
+    height: 44px;
+    transition: all 0.3s var(--transition-curve);
+}
+.search-box:focus-within {
+    border-color: var(--nintendo-red);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    width: 360px;
+}
+.search-icon {
+    color: var(--text-secondary);
+    margin-right: 10px;
+    font-size: 0.95rem;
+}
+.search-box input {
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    font-size: 0.9rem;
+}
+.clear-btn {
+    background: transparent;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 5px;
+}
+.clear-btn:hover {
+    color: var(--nintendo-red);
+}
+
+/* System controls */
+.system-controls {
+    display: flex;
+    gap: 10px;
+}
+.control-btn {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: all 0.25s var(--transition-curve);
+}
+.control-btn:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-main);
+    transform: translateY(-2px);
+}
+.control-btn.accent-btn {
+    background-color: var(--nintendo-red);
+    color: #ffffff;
+    border-radius: 22px;
+    width: auto;
+    padding: 0 20px;
+    font-weight: 600;
+    gap: 8px;
+    border: none;
+}
+.control-btn.accent-btn:hover {
+    background-color: #ff1c28;
+    box-shadow: 0 0 15px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   CONSOLE SELECTOR
+   ========================================================================== */
+.console-selector-wrapper {
+    overflow: hidden;
+    padding: 5px 0;
+}
+.section-title-hidden {
+    display: none;
+}
+.console-track {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 5px;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Hide scrollbar for clean carousel */
+}
+.console-track::-webkit-scrollbar {
+    display: none;
+}
+
+.console-card {
+    flex: 0 0 auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: var(--shadow-main);
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.console-card img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+.console-card span {
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+.console-card:hover {
+    transform: scale(1.05) translateY(-3px);
+    border-color: var(--nintendo-red);
+    box-shadow: var(--shadow-hover);
+}
+.console-card.active {
+    background-color: var(--nintendo-red);
+    border-color: var(--nintendo-red);
+    color: #ffffff;
+    box-shadow: 0 10px 20px var(--accent-glow);
+}
+.console-card.active img {
+    transform: rotate(5deg) scale(1.1);
+    filter: brightness(0) invert(1);
+}
+
+/* ==========================================================================
+   VAULT TABS
+   ========================================================================== */
+.vault-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: var(--shadow-main);
+}
+.tab-btn {
+    background: transparent;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s var(--transition-curve);
+    color: var(--text-secondary);
+}
+.tab-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-main);
+}
+.tab-btn.active {
+    background-color: var(--nintendo-red);
+    color: #ffffff;
+    box-shadow: 0 4px 10px var(--accent-glow);
+}
+body.dark-theme .tab-btn.active {
+    background-color: var(--nintendo-red);
+}
+
+/* Filter Status Bar */
+.filter-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--accent-glow);
+    border: 1px solid var(--nintendo-red);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    animation: slideDown 0.3s var(--transition-curve);
+}
+.status-text strong {
+    color: var(--nintendo-red);
+}
+.reset-filter-btn {
+    background: transparent;
+    color: var(--nintendo-red);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.reset-filter-btn:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   VAULT GRID & CARDS
+   ========================================================================== */
+.vault-content {
+    flex-grow: 1;
+    position: relative;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+    perspective: 1000px; /* 3D scene setting */
+}
+
+/* Dynamic Game Card (Switch Box art style) */
+.vault-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: var(--shadow-main);
+    transition: transform 0.4s var(--transition-curve), 
+                box-shadow 0.4s var(--transition-curve), 
+                border-color 0.4s var(--transition-curve);
+    transform-style: preserve-3d;
+}
+
+/* Subtle Tilt/3D glow effect on hover */
+.vault-card:hover {
+    transform: translateY(-8px) rotateX(4deg) rotateY(2deg);
+    border-color: var(--nintendo-red);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-cover-container {
+    aspect-ratio: 2/3;
+    position: relative;
+    background-color: #000;
+    overflow: hidden;
+}
+.card-cover-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--transition-curve);
+}
+.vault-card:hover .card-cover-container img {
+    transform: scale(1.05);
+}
+
+/* Spine details representing Switch cases */
+.card-spine-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--nintendo-red);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.card-region-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    font-size: 0.65rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.card-info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+.card-system {
+    font-weight: 600;
+    color: var(--nintendo-red);
+}
+
+.card-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    min-height: 2.6rem;
+}
+
+.card-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+}
+.card-size {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.card-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s var(--transition-curve);
+}
+.vault-card:hover .card-btn {
+    background-color: var(--nintendo-red);
+    color: #ffffff;
+}
+
+/* Skeleton Screens */
+.skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+}
+.skeleton-card {
+    aspect-ratio: 2/3;
+    background: linear-gradient(90deg, var(--bg-card) 25%, var(--border-color) 50%, var(--bg-card) 75%);
+    background-size: 200% 100%;
+    animation: loadingPulse 1.5s infinite;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+/* Empty states */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 16px;
+}
+.no-results i {
+    font-size: 3rem;
+    color: var(--nintendo-red);
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+.no-results h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+.no-results p {
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   MODALS & ANIMATIONS
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-container {
+    background-color: var(--modal-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    max-width: 850px;
+    width: 90%;
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+}
+.modal-overlay.active .modal-container {
+    transform: scale(1) translateY(0);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+.close-modal-btn:hover {
+    background-color: var(--nintendo-red);
+    color: #ffffff;
+    border-color: var(--nintendo-red);
+}
+
+/* CARTRIDGE SLOT ANIMATION */
+.cartridge-slot-container {
+    height: 60px;
+    position: relative;
+    background-color: var(--bg-main);
+    border-bottom: 2px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+.console-cartridge-slot {
+    width: 140px;
+    height: 12px;
+    background: #000;
+    border-radius: 3px 3px 0 0;
+    position: absolute;
+    bottom: 0;
+    border: 2px solid var(--border-color);
+    border-bottom: none;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+}
+.cartridge-wrapper {
+    position: absolute;
+    width: 120px;
+    height: 100px;
+    top: -110px; /* Hidden outside slot */
+    transition: top 0.6s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    cursor: pointer;
+    z-index: 5;
+}
+.cartridge-front {
+    width: 100%;
+    height: 100%;
+    background-color: #2b2b2b;
+    border: 2px solid #1f1f1f;
+    border-radius: 8px 8px 3px 3px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+.cartridge-label {
+    width: 100%;
+    height: 60px;
+    background-color: var(--nintendo-red);
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+}
+.cartridge-notch {
+    width: 12px;
+    height: 6px;
+    background: #111;
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+}
+.cartridge-brand {
+    font-family: var(--font-mono);
+    color: #888;
+    font-size: 0.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+/* Animation trigger state */
+.modal-overlay.active .cartridge-wrapper {
+    animation: insertCartridge 0.9s 0.2s forwards;
+}
+
+/* Detail Modal Content Structure */
+.modal-body {
+    display: flex;
+    gap: 30px;
+    padding: 35px;
+}
+
+/* Left: Consola / Screen Bezel */
+.console-screen-frame {
+    flex: 0 0 350px;
+    background-color: var(--console-bezel);
+    border-radius: 12px;
+    padding: 20px 20px 35px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.9), 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+.console-screen-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to bottom right, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 50%);
+    pointer-events: none;
+    transform: rotate(-15deg);
+}
+
+.screen-content {
+    background-color: #000;
+    aspect-ratio: 16/10;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid #121213;
+}
+.screen-image-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.screen-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.game-region-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: rgba(0,0,0,0.8);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+/* Retro CRT Glitch Screen Overlay */
+.screen-gameplay-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 240, 255, 0.05);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.screen-content:hover .screen-gameplay-preview {
+    opacity: 1;
+}
+
+.scanline {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    position: absolute;
+    animation: scanlineMove 3s linear infinite;
+}
+
+.glitch-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #00f0ff;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px var(--nintendo-red);
+    animation: textFlicker 1.5s infinite;
+}
+
+.screen-bezel-bottom {
+    display: flex;
+    justify-content: center;
+}
+.nintendo-switch-logo-bezel {
+    width: 16px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid #555;
+    position: relative;
+}
+.nintendo-switch-logo-bezel::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 20px;
+    background-color: #555;
+    left: -2px;
+    top: -2px;
+    border-radius: 4px 0 0 4px;
+}
+.logo-bezel-circle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: #000;
+    border-radius: 50%;
+    top: 4px;
+    left: -1px;
+}
+
+/* Right: Info Panels */
+.game-info-panel {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.info-system-badge {
+    align-self: flex-start;
+    background-color: var(--nintendo-red);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.info-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.info-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.stars {
+    color: #ffb800;
+    font-size: 0.9rem;
+}
+.info-size {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    background-color: var(--bg-main);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.info-description-box {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 150px;
+    padding-right: 10px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Downloads Section */
+.download-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.download-trigger-btn {
+    background-color: var(--nintendo-red);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    height: 52px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+}
+.download-trigger-btn:hover {
+    background-color: #ff1c28;
+    box-shadow: 0 5px 15px var(--accent-glow);
+    transform: translateY(-2px);
+}
+
+.download-progress-bar-container {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+}
+.download-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background-color: var(--nintendo-blue);
+    opacity: 0.15;
+    transition: width 0.1s linear;
+}
+.download-progress-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+#download-percentage {
+    color: var(--nintendo-blue);
+}
+
+/* ==========================================================================
+   FORM MODAL (AÑADIR JUEGO)
+   ========================================================================== */
+.add-game-modal-container {
+    max-width: 600px;
+    padding: 30px;
+}
+
+.add-game-header {
+    margin-bottom: 25px;
+}
+.add-game-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.add-game-header h2 i {
+    color: var(--nintendo-red);
+}
+.add-game-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+#add-game-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    width: 100%;
+    transition: all 0.25s;
+}
+.form-group textarea {
+    resize: none;
+}
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    border-color: var(--nintendo-red);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.url-input-wrapper {
+    position: relative;
+}
+.input-hint {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    display: block;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+.cancel-form-btn, 
+.submit-form-btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.cancel-form-btn {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+}
+.cancel-form-btn:hover {
+    background-color: var(--border-color);
+}
+.submit-form-btn {
+    background-color: var(--nintendo-red);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.submit-form-btn:hover {
+    background-color: #ff1c28;
+    box-shadow: 0 4px 10px var(--accent-glow);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    gap: 15px;
+}
+.footer-stats {
+    display: flex;
+    gap: 20px;
+}
+.footer-stats span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.footer-stats strong {
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes loadingPulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes insertCartridge {
+    0% { top: -110px; }
+    50% { top: -3px; }
+    70% { top: -10px; }
+    85% { top: -3px; }
+    100% { top: -5px; } /* Inserted look */
+}
+
+@keyframes scanlineMove {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+@keyframes textFlicker {
+    0%, 100% { opacity: 1; }
+    45% { opacity: 1; }
+    50% { opacity: 0.2; }
+    55% { opacity: 1; }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVENESS)
+   ========================================================================== */
+
+/* Tablet Layout (max-width: 900px) */
+@media (max-width: 900px) {
+    .modal-body {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+    .console-screen-frame {
+        flex: auto;
+        width: 100%;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+    .modal-container {
+        max-width: 500px;
+    }
+}
+
+/* Mobile & Small Device Layout (max-width: 768px) */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .app-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+        position: static;
+        border-radius: 12px;
+    }
+
+    .brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .search-box {
+        width: 100% !important;
+    }
+
+    .system-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .control-btn.accent-btn {
+        flex-grow: 1;
+        justify-content: center;
+    }
+
+    .tab-btn {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+    .tab-btn i {
+        font-size: 0.95rem;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+
+    .card-info {
+        padding: 12px;
+        gap: 6px;
+    }
+    .card-title {
+        font-size: 0.95rem;
+        min-height: 2.2rem;
+    }
+
+    .app-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+    }
+    .footer-stats {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .form-group-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* Tiny Screens (max-width: 480px) */
+@media (max-width: 480px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns strictly on very small devices */
+    }
+    .card-title {
+        font-size: 0.85rem;
+    }
+}
+
+/* API Settings Configuration Box */
+.api-config-section {
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    border: 1px dashed var(--border-color);
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+body.dark-theme .api-config-section {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Loading Spinner Switch Style */
+.spinner-container {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    gap: 15px;
+}
+.switch-spinner {
+    display: flex;
+    width: 60px;
+    height: 60px;
+    position: relative;
+    animation: rotateSpinner 1.2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+.switch-spinner::before, .switch-spinner::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 55px;
+    border-radius: 25px 0 0 25px;
+    background-color: var(--nintendo-red);
+}
+.switch-spinner::after {
+    right: 0;
+    border-radius: 0 25px 25px 0;
+    background-color: var(--nintendo-blue);
+}
+.spinner-text {
+    font-family: var(--font-mono);
+    color: var(--nintendo-red);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    font-weight: bold;
+    animation: textPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes rotateSpinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes textPulse {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+

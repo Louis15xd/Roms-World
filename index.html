@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Nintendo Vault | ROMs, BIOS & Emuladores</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    
+    <!-- Switch-like Audio Effects -->
+    <div class="audio-switch-container"></div>
+
+    <div class="app-container">
+        <!-- Main Sidebar / Top Bar -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <span class="joycon-left"></span>
+                    <span class="joycon-right"></span>
+                </div>
+                <div class="brand-text">
+                    <h1>NINTENDO <span>VAULT</span></h1>
+                    <p>ROMs, BIOS & EMULADORES</p>
+                </div>
+            </div>
+
+            <!-- Global Search & Actions -->
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Buscar juegos, emuladores..." autocomplete="off">
+                    <button id="clear-search" class="clear-btn" style="display: none;"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="system-controls">
+                    <!-- Switch sound toggle -->
+                    <button id="sound-toggle" class="control-btn" title="Toggle Sonidos">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <!-- Dark/Light Theme -->
+                    <button id="theme-toggle" class="control-btn" title="Cambiar Tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <!-- API Settings -->
+                    <button id="api-settings-btn" class="control-btn" title="Configurar APIs de Juegos">
+                        <i class="fas fa-key"></i>
+                    </button>
+                    <!-- Add Custom Game -->
+                    <button id="add-game-btn" class="control-btn accent-btn" title="Añadir a la Bóveda">
+                        <i class="fas fa-plus"></i> <span class="btn-text">Añadir</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Console Slider -->
+        <section class="console-selector-wrapper">
+            <h2 class="section-title-hidden">Consolas</h2>
+            <div class="console-track" id="console-track">
+                <!-- Consoles dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- Navigation Tabs (ROMs, BIOS, Emulators) -->
+        <nav class="vault-tabs">
+            <button class="tab-btn active" data-tab="roms">
+                <i class="fas fa-gamepad"></i> ROMs
+            </button>
+            <button class="tab-btn" data-tab="emulators">
+                <i class="fas fa-desktop"></i> Emuladores
+            </button>
+            <button class="tab-btn" data-tab="bios">
+                <i class="fas fa-microchip"></i> Archivos BIOS
+            </button>
+        </nav>
+
+        <!-- Active Filters Info Bar -->
+        <div class="filter-status-bar" id="filter-status-bar" style="display: none;">
+            <span class="status-text">Filtrado por: <strong id="active-filter-name">Ninguno</strong></span>
+            <button id="reset-filters" class="reset-filter-btn">Limpiar Filtros <i class="fas fa-times-circle"></i></button>
+        </div>
+
+        <!-- Main Display Content Grid -->
+        <main class="vault-content">
+            <!-- Loading Skeleton (Initial or on switch) -->
+            <div class="skeleton-grid" id="skeleton-grid" style="display: none;">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <!-- Dynamic Card Container -->
+            <div class="card-grid" id="card-grid">
+                <!-- Items injected here by app.js -->
+            </div>
+
+            <!-- No Results message -->
+            <div class="no-results" id="no-results" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>No se encontraron resultados</h3>
+                <p>Intenta ajustar tu búsqueda o filtros, o añade tu propio ROM usando el botón de Añadir.</p>
+            </div>
+        </main>
+
+        <!-- Stats Footer -->
+        <footer class="app-footer">
+            <div class="footer-stats">
+                <span><i class="fas fa-database"></i> Juegos: <strong id="stat-roms">0</strong></span>
+                <span><i class="fas fa-desktop"></i> Emuladores: <strong id="stat-emus">0</strong></span>
+                <span><i class="fas fa-microchip"></i> BIOS: <strong id="stat-bios">0</strong></span>
+            </div>
+            <div class="footer-copyright">
+                <span>Nintendo Vault &copy; 2026 - Hecho con fines demostrativos</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- GAME DETAILS MODAL (Switch Screen style with Cartridge Animation) -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="modal-container game-details-modal">
+            <button class="close-modal-btn"><i class="fas fa-times"></i></button>
+            
+            <!-- Cartridge animation slot -->
+            <div class="cartridge-slot-container">
+                <div class="cartridge-wrapper" id="animated-cartridge">
+                    <div class="cartridge-front">
+                        <div class="cartridge-label" id="cartridge-label-img"></div>
+                        <div class="cartridge-notch"></div>
+                        <div class="cartridge-brand">Nintendo</div>
+                    </div>
+                    <div class="cartridge-back"></div>
+                </div>
+                <div class="console-cartridge-slot"></div>
+            </div>
+
+            <div class="modal-body">
+                <!-- Left: Nintendo Screen / Interactive Frame -->
+                <div class="console-screen-frame">
+                    <div class="screen-content">
+                        <div class="screen-image-container">
+                            <img src="" alt="Game Poster" id="modal-game-cover">
+                            <span class="game-region-tag" id="modal-game-region">USA</span>
+                        </div>
+                        <div class="screen-gameplay-preview">
+                            <div class="preview-overlay">
+                                <span class="scanline"></span>
+                                <span class="glitch-text">INSERT COIN</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="screen-bezel-bottom">
+                        <span class="nintendo-switch-logo-bezel"><span class="logo-bezel-circle"></span></span>
+                    </div>
+                </div>
+
+                <!-- Right: Game Specifications -->
+                <div class="game-info-panel">
+                    <span class="info-system-badge" id="modal-game-system">NES</span>
+                    <h2 class="info-title" id="modal-game-title">Super Mario Bros 3</h2>
+                    
+                    <div class="info-rating-row">
+                        <div class="stars" id="modal-game-rating">
+                            <!-- Injected stars -->
+                        </div>
+                        <span class="info-size" id="modal-game-size">512 KB</span>
+                    </div>
+
+                    <div class="info-description-box">
+                        <p id="modal-game-description">Cargando descripción del juego...</p>
+                    </div>
+
+                    <!-- Interactive Download Controls -->
+                    <div class="download-section">
+                        <button class="download-trigger-btn" id="download-btn">
+                            <i class="fas fa-download"></i> Descargar ROM
+                        </button>
+                        
+                        <!-- Simulated Download Progress -->
+                        <div class="download-progress-bar-container" id="progress-container" style="display: none;">
+                            <div class="download-progress-bar" id="progress-bar"></div>
+                            <div class="download-progress-stats">
+                                <span id="download-percentage">0%</span>
+                                <span id="download-speed">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD CUSTOM GAME MODAL -->
+    <div class="modal-overlay" id="add-game-modal">
+        <div class="modal-container add-game-modal-container">
+            <button class="close-modal-btn"><i class="fas fa-times"></i></button>
+            <div class="add-game-header">
+                <h2><i class="fas fa-plus-circle"></i> Añadir a la Bóveda</h2>
+                <p>Sube y cataloga tus propios ROMs, BIOS o archivos de Emulador localmente.</p>
+            </div>
+            
+            <form id="add-game-form">
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="item-type">Categoría *</label>
+                        <select id="item-type" required>
+                            <option value="roms" selected>Juego (ROM)</option>
+                            <option value="emulators">Emulador</option>
+                            <option value="bios">Archivo BIOS</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="game-system">Plataforma / Sistema *</label>
+                        <select id="game-system" required>
+                            <!-- Injected by JS depending on type, or default consoles -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="game-title">Título *</label>
+                    <input type="text" id="game-title" placeholder="Ej. Super Mario Odyssey" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="game-description">Descripción</label>
+                    <textarea id="game-description" rows="3" placeholder="Una descripción corta del juego, emulador o BIOS..."></textarea>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="game-size">Tamaño del Archivo *</label>
+                        <input type="text" id="game-size" placeholder="Ej. 16 MB, 6.4 GB" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="game-region">Región</label>
+                        <select id="game-region">
+                            <option value="Global">Global</option>
+                            <option value="USA" selected>USA (NTSC)</option>
+                            <option value="EUR">Europa (PAL)</option>
+                            <option value="JPN">Japón</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="game-cover-url">URL de la Carátula (Imagen)</label>
+                    <div class="url-input-wrapper">
+                        <input type="url" id="game-cover-url" placeholder="https://ejemplo.com/caratula.jpg" autocomplete="off">
+                        <span class="input-hint">Dejar vacío para usar una carátula genérica del sistema</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-form-btn" id="cancel-add-btn">Cancelar</button>
+                    <button type="submit" class="submit-form-btn">Aceptar e Insertar <i class="fas fa-save"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- API SETTINGS MODAL -->
+    <div class="modal-overlay" id="api-settings-modal">
+        <div class="modal-container add-game-modal-container">
+            <button class="close-modal-btn"><i class="fas fa-times"></i></button>
+            <div class="add-game-header">
+                <h2><i class="fas fa-database"></i> Proveedor de Datos</h2>
+                <p>Conecta el catálogo a bases de datos en línea como RAWG o IGDB.</p>
+            </div>
+            
+            <form id="api-settings-form">
+                <div class="form-group">
+                    <label for="api-source-select">Base de Datos Activa</label>
+                    <select id="api-source-select" required>
+                        <option value="offline">Bóveda Local (Fuera de Línea)</option>
+                        <option value="rawg">RAWG API (En Línea)</option>
+                        <option value="igdb">IGDB API (En Línea, requiere Proxy)</option>
+                    </select>
+                </div>
+
+                <!-- RAWG Config Box -->
+                <div class="api-config-section" id="rawg-config-box" style="display: none;">
+                    <div class="form-group">
+                        <label for="rawg-api-key">RAWG API Key *</label>
+                        <input type="password" id="rawg-api-key" placeholder="Ej. a1b2c3d4..." autocomplete="off">
+                        <span class="input-hint">Obtén una clave gratuita en <a href="https://rawg.io/apidocs" target="_blank" rel="noopener">rawg.io/apidocs</a></span>
+                    </div>
+                </div>
+
+                <!-- IGDB Config Box -->
+                <div class="api-config-section" id="igdb-config-box" style="display: none;">
+                    <div class="form-group">
+                        <label for="igdb-client-id">IGDB Client ID *</label>
+                        <input type="text" id="igdb-client-id" placeholder="Ej. Client ID de Twitch Developer" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="igdb-client-secret">IGDB Client Secret *</label>
+                        <input type="password" id="igdb-client-secret" placeholder="Ej. Client Secret" autocomplete="off">
+                        <span class="input-hint">Registra una app en Twitch Developer console.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="igdb-cors-proxy">CORS Proxy</label>
+                        <input type="url" id="igdb-cors-proxy" value="https://cors-anywhere.herokuapp.com/" placeholder="https://ejemplo-proxy.com/">
+                        <span class="input-hint">Requerido para evitar el bloqueo CORS del navegador.</span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-form-btn" id="cancel-api-btn">Cancelar</button>
+                    <button type="submit" class="submit-form-btn">Guardar y Aplicar <i class="fas fa-save"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Application Logic -->
+    <script src="gamesService.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
